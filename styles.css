@@ -1709,3 +1709,31 @@ blockquote {
   .wa-bubble { animation: none; }
   .wa-icon { transition: none; }
 }
+/* Tarjeta con frase en la sección de aseo */
+.service-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+  padding: 36px 32px;
+  border-radius: 16px;
+  background: var(--green-deep);
+}
+
+.service-quote::before {
+  content: "\201C";
+  color: var(--lime);
+  font-size: 96px;
+  font-weight: 800;
+  line-height: .8;
+  margin-bottom: auto;
+}
+
+.service-quote p {
+  margin: 24px 0 0;
+  color: var(--white);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
