@@ -26,11 +26,11 @@
       </a>
 
       <div class="social-links" aria-label="Redes sociales">
-        <a href="#contacto" aria-label="Instagram de Ecobless" title="Configura el enlace real en index.html">
+        <a href="https://www.instagram.com/ecobless.chile/" target="_blank" rel="noopener" aria-label="Instagram de Ecobless">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="dot" cx="17.4" cy="6.7" r="1"></circle></svg>
         </a>
-        <a href="#contacto" aria-label="LinkedIn de Ecobless" title="Configura el enlace real en index.html">
-         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10v8M11 18v-8M11 13.5a3.25 3.25 0 0 1 6.5 0V18"></path><circle class="dot" cx="6.5" cy="6.3" r="1.3"></circle></svg>
+        <a href="https://www.linkedin.com/company/ecobless-chile/" target="_blank" rel="noopener" aria-label="LinkedIn de Ecobless">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10v8M11 18v-8M11 13.5a3.25 3.25 0 0 1 6.5 0V18"></path><circle class="dot" cx="6.5" cy="6.3" r="1.3"></circle></svg>
         </a>
       </div>
 
@@ -39,10 +39,19 @@
       </button>
 
       <nav class="main-nav" id="main-nav" aria-label="Navegación principal" data-nav>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#servicios">Servicios</a>
+        <div class="nav-dropdown" data-dropdown>
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="submenu-servicios">
+            Servicios
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-submenu" id="submenu-servicios">
+            <a href="#servicios">Área de cuidado y asistencia de personas</a>
+            <a href="#aseo">Área de aseo y apoyo al hogar</a>
+          </div>
+        </div>
         <a href="#testimonios">Testimonios</a>
         <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="trabaja-con-nosotros.html">Trabaja con nosotros</a>
         <a href="#contacto">Hablemos</a>
       </nav>
     </div>
@@ -64,30 +73,36 @@
 
     <!-- Columna derecha: foto -->
     <figure class="hero-media reveal">
-      <img src="assets/hero-cuidado.webp" alt="Cuidadora de Ecobless tomando la mano de un adulto mayor que se apoya en su bastón" width="796" height="744" fetchpriority="high">
+      <img src="assets/hero-cuidado.webp" alt="Cuidadora de Ecobless acompañando a un adulto mayor" width="796" height="744" fetchpriority="high">
     </figure>
 
   </div>
 </section>
 
-    <section class="section about-section" id="nosotros" aria-labelledby="about-title">
-      <div class="container about-grid about-grid-top">
-        <div class="about-brand reveal">
-          <img src="assets/logo completo verde.webp" alt="Ecobless Soluciones Integrales">
-        </div>
-        <div class="about-copy reveal">
-          <h2 id="about-title">Creemos que el bienestar comienza en casa.</h2>
-          <p>Nacimos con el deseo de acompañar a las familias en su día a día, entregando apoyo, confianza y tranquilidad en el cuidado del hogar y de sus seres queridos. Sabemos que entre el trabajo y las responsabilidades diarias, no es fácil. Por eso queremos hacer la vida un poco más sencilla, ofreciendo un servicio cercano, profesional y sobre todo humano.</p>
-        </div>
-      </div>
-
-      <div class="container about-grid about-grid-bottom">
-        <div class="about-copy reveal">
-          <p>A lo largo de nuestra experiencia, hemos tenido la oportunidad de ser parte de iniciativas que reflejan lo que nos mueve. Una de ellas fue el programa <strong>“Cuidando a quienes Cuidan”</strong>, desarrollado junto al Gobierno de Santiago, donde apoyamos a personas cuidadoras de la Región Metropolitana con servicios de limpieza doméstica, ayudándolas a aliviar sus tareas diarias y dedicar más tiempo a lo que realmente importa.</p>
-        </div>
-        <figure class="program-photo reveal">
-          <img src="assets/programa-cuidando.webp" alt="Equipo participante del programa Cuidando a quienes Cuidan">
-        </figure>
+    <section class="stats-section" aria-label="Nuestra trayectoria en cifras">
+      <div class="container">
+        <ul class="stats-grid">
+          <li class="stat reveal">
+            <p class="stat-number" data-count="25320" data-prefix="+">+25.320</p>
+            <h3>Atenciones realizadas</h3>
+            <p>Jornadas de cuidado y apoyo domiciliario ejecutadas con seguimiento diario.</p>
+          </li>
+          <li class="stat reveal">
+            <p class="stat-number" data-count="904">904</p>
+            <h3>Familias atendidas</h3>
+            <p>Hogares que han confiado en nuestro equipo para el bienestar de sus seres queridos y su hogar.</p>
+          </li>
+          <li class="stat reveal">
+            <p class="stat-number" data-count="20">20</p>
+            <h3>Comunas</h3>
+            <p>Cobertura operativa activa en la Región Metropolitana.</p>
+          </li>
+          <li class="stat reveal">
+            <p class="stat-number" data-count="35">35</p>
+            <h3>Asistentes activos</h3>
+            <p>Personal capacitado y supervisado continuamente en terreno.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -131,7 +146,7 @@
 
   <article class="service-card reveal">
     <div class="service-visual">
-      <img src="assets/servicio-paseos.webp" alt="Cuidadora paseando al aire libre con un adulto mayor en silla de ruedas" loading="lazy">
+      <img src="assets/servicio-paseos.webp" alt="Cuidadora paseando al aire libre con un adulto mayor por el parque" loading="lazy">
     </div>
     <div class="service-content">
       <h3>Paseos y actividad física:</h3>
@@ -196,20 +211,14 @@
     <div class="service-content">
       <h3>Higienización de espacios críticos:</h3>
       <p>Cuidado especial en la limpieza de cocinas, baños y habitaciones para asegurar un entorno saludable para toda la familia.</p>
-    </div>
+      </div>
   </article>
 
-   <article class="service-card reveal">
-    <div class="service-visual">
-      <img src="assets/servicio-estimulacion.webp" alt="Persona mayor realizando ejercicios de memoria con su cuidadora" loading="lazy">
-    </div>
-    <div class="service-content">
-      <h3>Planes integrales a medida:</h3>
-      <p>Posibilidad de combinar el cuidado de personas con jornadas programadas de aseo y mantención del hogar según las necesidades de cada familia.</p>
-    </div>
-  </article>
-
-</div>
+  <aside class="service-quote reveal">
+    <p>Creamos un plan a tu medida</p>
+  </aside>
+ </div>
+      </div>
     </section>
 
     <section class="section process-section" aria-labelledby="process-title">
@@ -373,17 +382,102 @@
 
     <section class="callback-section" id="contacto" aria-labelledby="callback-title">
       <div class="container callback-inner">
-        <form class="callback-form reveal" id="callback-form" novalidate>
+        <form class="callback-form lead-form reveal" id="callback-form" action="https://formsubmit.co/contacto@ecobless.cl" method="POST" novalidate data-validate data-sent-key="contacto">
           <h2 id="callback-title">¿Quieres que te llamemos?</h2>
+          <p class="form-intro">Cuéntanos qué necesitas y te contactamos para orientarte. Los campos con <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
 
-          <label for="nombre">Nombre y apellido</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+          <input type="hidden" name="_subject" value="Nueva solicitud desde la web de Ecobless">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="" data-next>
+          <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <label for="telefono">Número celular</label>
-          <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="servicio">1. ¿Qué servicio estás buscando? <span class="req" aria-hidden="true">*</span></label>
+              <select id="servicio" name="Servicio" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option>Asistencia domiciliaria y cuidado de personas</option>
+                <option>Cuidados especializados de salud</option>
+                <option>Limpieza y mantención del hogar</option>
+                <option>Plan integral (cuidado + limpieza del hogar)</option>
+                <option>Asesoría y consultoría</option>
+              </select>
+            </div>
 
-          <button class="button button-light" type="submit">Enviar <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 15.6 15.6 8.4M9 8.4h6.6V15"/></svg></span></button>
-          <p class="form-status" id="form-status" aria-live="polite"></p>
+            <div class="field">
+              <label for="nombre">2. Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
+              <input id="nombre" name="Nombre" type="text" autocomplete="name" required minlength="3">
+            </div>
+
+            <div class="field">
+              <label for="correo">3. Correo <span class="req" aria-hidden="true">*</span></label>
+              <input id="correo" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="telefono">4. Teléfono <span class="req" aria-hidden="true">*</span></label>
+              <div class="phone-field">
+                <span class="phone-prefix" aria-hidden="true">
+                  <svg viewBox="0 0 30 20" class="flag-cl"><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><path fill="#fff" d="m5 2.2.9 2.7h2.8l-2.3 1.7.9 2.7L5 7.6 2.7 9.3l.9-2.7-2.3-1.7h2.8z"/></svg>
+                  +56
+                </span>
+                <input id="telefono" name="Teléfono (+56)" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 1234 5678" required pattern="[0-9 ]{8,12}" aria-describedby="telefono-ayuda">
+              </div>
+              <small class="field-help" id="telefono-ayuda">9 dígitos, sin el +56.</small>
+            </div>
+
+            <div class="field">
+              <label for="comuna">5. Comuna / localidad <span class="req" aria-hidden="true">*</span></label>
+              <input id="comuna" name="Comuna" type="text" autocomplete="address-level2" required>
+            </div>
+
+            <div class="field">
+              <label for="dependencia">6. Situación de dependencia de la persona <span class="req" aria-hidden="true">*</span></label>
+              <select id="dependencia" name="Dependencia" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option>Autónomo</option>
+                <option>Dependencia leve</option>
+                <option>Dependencia moderada</option>
+                <option>Dependencia severa</option>
+                <option>No aplica (solo servicio de limpieza/hogar)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="turnos">7. Turnos <span class="req" aria-hidden="true">*</span></label>
+              <select id="turnos" name="Turnos" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option>Por horas / Part-time</option>
+                <option>Turno día</option>
+                <option>Turno noche</option>
+                <option>Jornada completa / 24 horas</option>
+                <option>Visita puntual / Semanal (limpieza)</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="urgencia">8. ¿Con qué urgencia necesitas el servicio? <span class="req" aria-hidden="true">*</span></label>
+              <select id="urgencia" name="Urgencia" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option>Lo antes posible (1-3 días)</option>
+                <option>Corto plazo (1-2 semanas)</option>
+                <option>Medio plazo (1 mes)</option>
+                <option>Largo plazo (más de 1 mes)</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="situacion">9. Cuéntanos de su situación y en qué necesita nuestro apoyo <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="situacion" name="Situación" rows="5" required minlength="10"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-olive" type="submit">Más información</button>
+            <a class="form-wa-link" href="https://wa.me/56940423475?text=Hola%20Ecobless%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">o escríbenos por WhatsApp al +56 9 4042 3475</a>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -394,23 +488,23 @@
       <div class="footer-brand">
         <img src="assets/logo completo blanco.webp" alt="Ecobless Soluciones Integrales">
         <div class="footer-socials" aria-label="Redes sociales">
-          <a href="#contacto" aria-label="Instagram"><span>ig</span></a>
-          <a href="#contacto" aria-label="Facebook"><span>f</span></a>
-          <a href="#contacto" aria-label="LinkedIn"><span>in</span></a>
+          <a href="https://www.instagram.com/ecobless.chile/" target="_blank" rel="noopener" aria-label="Instagram"><span>ig</span></a>
+          <a href="https://www.linkedin.com/company/ecobless-chile/" target="_blank" rel="noopener" aria-label="LinkedIn"><span>in</span></a>
         </div>
       </div>
 
       <nav class="footer-nav" aria-label="Navegación del pie de página">
-        <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
         <a href="#testimonios">Testimonios</a>
         <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="trabaja-con-nosotros.html">Trabaja con nosotros</a>
       </nav>
 
       <address class="footer-contact">
-        <a href="mailto:correo@gmail.com">correo@gmail.com</a>
-        <a href="tel:+56900000000">+56 9 0000 0000</a>
-        <span>Ubicación</span>
+        <a href="mailto:contacto@ecobless.cl">contacto@ecobless.cl</a>
+        <a href="tel:+56940423475">+56 9 4042 3475</a>
+        <a href="https://wa.me/56940423475" target="_blank" rel="noopener">WhatsApp</a>
+        <span>Región Metropolitana, Chile</span>
       </address>
     </div>
 
@@ -418,14 +512,14 @@
       <span>© <span id="year"></span> Ecobless. Todos los derechos reservados.</span>
     </div>
   </footer>
-  
-  <a class="wa-float" href="https://wa.me/56900000000?text=Hola%20Ecobless%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="¡Hablemos! Escríbenos por WhatsApp">
+
+  <a class="wa-float" href="https://wa.me/56940423475?text=Hola%20Ecobless%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="¡Hablemos! Escríbenos por WhatsApp">
     <span class="wa-bubble" aria-hidden="true">¡Hablemos!</span>
     <span class="wa-icon" aria-hidden="true">
       <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.1c2 1.1 4.2 1.7 6.5 1.7 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.9 1.3 1.3-3.8-.3-.4a10.5 10.5 0 1 1 9.2 4.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
     </span>
   </a>
-  
+
   <script src="script.js"></script>
 </body>
 </html>
