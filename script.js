@@ -123,43 +123,114 @@
     });
   });
 
-  const form = document.getElementById("callback-form");
-  const formStatus = document.getElementById("form-status");
+  // Formularios: validación, envío a FormSubmit y mensaje de confirmación
+  const messages = {
+    valueMissing: "Completa este campo.",
+    typeMismatch: "Revisa el formato del correo.",
+    patternMismatch: "Ingresa un teléfono válido (9 dígitos).",
+    tooShort: "Escribe un poco más.",
+  };
 
-  if (form && formStatus) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+  const fieldLabel = (field) => {
+    const label = field.id ? document.querySelector(`label[for="${field.id}"]`) : null;
+    return label ? label.textContent.replace(/[*]/g, "").replace(/^\d+\.\s*/, "").trim() : "este campo";
+  };
 
-      const nameInput = form.querySelector("#nombre");
-      const phoneInput = form.querySelector("#telefono");
-      const name = nameInput?.value.trim() || "";
-      const phone = phoneInput?.value.trim() || "";
-      const phonePattern = /^[+()\d\s-]{8,20}$/;
+  document.querySelectorAll("form[data-validate]").forEach((leadForm) => {
+    const status = leadForm.querySelector(".form-status");
+    const next = leadForm.querySelector("[data-next]");
+    const key = leadForm.dataset.sentKey || "form";
+    const maxFileMb = 5;
 
-      [nameInput, phoneInput].forEach((input) => {
-        if (input) input.removeAttribute("aria-invalid");
+    const setStatus = (text, type) => {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.toggle("is-error", type === "error");
+      status.classList.toggle("is-success", type === "success");
+    };
+
+    // Al volver de FormSubmit mostramos la confirmación
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("enviado") === key) {
+      setStatus("¡Gracias! Recibimos tu información y te contactaremos a la brevedad.", "success");
+      history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+
+    if (next) {
+      next.value = `${window.location.origin}${window.location.pathname}?enviado=${key}#${leadForm.closest("section")?.id || ""}`;
+    }
+
+    const fields = leadForm.querySelectorAll("input:not([type=hidden]):not([name=_honey]), select, textarea");
+
+    fields.forEach((field) => {
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true" && field.checkValidity()) {
+          field.removeAttribute("aria-invalid");
+        }
+      });
+    });
+
+    leadForm.addEventListener("submit", (event) => {
+      let firstInvalid = null;
+
+      fields.forEach((field) => {
+        let valid = field.checkValidity();
+
+        if (valid && field.type === "file" && field.files[0] && field.files[0].size > maxFileMb * 1024 * 1024) {
+          valid = false;
+          field.dataset.error = `El archivo supera los ${maxFileMb} MB.`;
+        } else {
+          delete field.dataset.error;
+        }
+
+        field.toggleAttribute("aria-invalid", !valid);
+        if (!valid) field.setAttribute("aria-invalid", "true");
+        if (!valid && !firstInvalid) firstInvalid = field;
       });
 
-      if (name.length < 3) {
-        if (nameInput) {
-          nameInput.setAttribute("aria-invalid", "true");
-          nameInput.focus();
-        }
-        formStatus.textContent = "Ingresa tu nombre y apellido.";
+      if (firstInvalid) {
+        event.preventDefault();
+        const reason = Object.keys(messages).find((k) => firstInvalid.validity[k]);
+        const detail = firstInvalid.dataset.error || messages[reason] || "Revisa este campo.";
+        setStatus(`Revisa «${fieldLabel(firstInvalid)}»: ${detail}`, "error");
+        firstInvalid.focus();
         return;
       }
 
-      if (!phonePattern.test(phone)) {
-        if (phoneInput) {
-          phoneInput.setAttribute("aria-invalid", "true");
-          phoneInput.focus();
-        }
-        formStatus.textContent = "Ingresa un número celular válido.";
-        return;
-      }
-
-      formStatus.textContent = "Formulario validado. Conecta Formspree, HubSpot u otro proveedor para recibir las solicitudes.";
-      form.reset();
+      const button = leadForm.querySelector("button[type=submit]");
+      if (button) button.disabled = true;
+      setStatus("Enviando…");
     });
+  });
+
+  // Indicadores: contador animado al aparecer
+  const counters = document.querySelectorAll("[data-count]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const formatNumber = (n) => n.toLocaleString("es-CL");
+
+  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    const runCounter = (el) => {
+      const target = Number(el.dataset.count);
+      const prefix = el.dataset.prefix || "";
+      const duration = 1400;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + formatNumber(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        runCounter(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach((el) => counterObserver.observe(el));
   }
 })();
