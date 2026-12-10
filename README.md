@@ -63,3 +63,4 @@ Las fotografías incluidas provienen de la maqueta PDF entregada. Antes de publi
 ## Tipografía
 
 La web carga `Poppins` desde Google Fonts. También tiene `Arial` como alternativa si el recurso externo no está disponible.
+
