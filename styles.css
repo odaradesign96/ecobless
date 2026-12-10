@@ -1038,7 +1038,7 @@ blockquote {
 
 .values-photo {
   min-height: 100%;
-  margin-bottom: 0;
+  margin: 0;
   overflow: hidden;
   border-radius: 38px;
 }
